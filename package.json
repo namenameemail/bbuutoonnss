@@ -1,0 +1,74 @@
+{
+   "name": "bbuutoonnss",
+   "version": "1.0.9",
+   "description": "my buttons",
+   "author": "wrreee",
+   "license": "MIT",
+   "repository": "wrreee/bbuutoonnss",
+   "main": "dist/index.js",
+   "module": "dist/index.es.js",
+   "jsnext:main": "dist/index.es.js",
+   "engines": {
+      "node": ">=8",
+      "npm": ">=5"
+   },
+   "typings": "dist/index",
+   "scripts": {
+      "test": "jest",
+      "build": "rollup -c",
+      "start": "rollup -c -w",
+      "prepare": "npm run build",
+      "storybook": "start-storybook -p 6006",
+      "build-storybook": "build-storybook",
+      "link": "npm link"
+   },
+   "dependencies": {
+      "classnames": "2.2.6",
+      "keyboardjs": "^2.6.4",
+      "uuid": "^8.3.2"
+   },
+   "peerDependencies": {
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0"
+   },
+   "devDependencies": {
+      "@babel/core": "7.9.0",
+      "@rollup/plugin-commonjs": "^21.0.1",
+      "@rollup/plugin-url": "^6.1.0",
+      "@storybook/addon-actions": "5.3.17",
+      "@storybook/addon-info": "5.3.0-alpha.19",
+      "@storybook/addon-knobs": "5.3.17",
+      "@storybook/addon-links": "5.3.17",
+      "@storybook/addons": "5.3.17",
+      "@storybook/react": "5.3.17",
+      "@svgr/rollup": "4.3.3",
+      "@types/jest": "24.0.15",
+      "@types/react": "^18.2.0",
+      "@types/react-dom": "^18.2.0",
+      "@types/storybook__addon-info": "4.1.2",
+      "@types/storybook__addon-knobs": "5.2.1",
+      "@types/storybook__react": "4.0.2",
+      "awesome-typescript-loader": "5.2.1",
+      "babel-loader": "8.1.0",
+      "jest": "24.8.0",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "react-docgen-typescript": "1.16.3",
+      "react-docgen-typescript-loader": "3.1.0",
+      "rollup": "^2.61.1",
+      "rollup-plugin-babel": "4.4.0",
+      "rollup-plugin-livereload": "^2.0.5",
+      "rollup-plugin-node-resolve": "5.2.0",
+      "rollup-plugin-peer-deps-external": "2.2.2",
+      "rollup-plugin-postcss": "2.5.0",
+      "rollup-plugin-typescript2": "0.22.1",
+      "ts-jest": "24.0.2",
+      "typescript": "3.8.3"
+   },
+   "files": [
+      "dist"
+   ],
+   "browser": {
+      "crypto": false
+   }
+}
