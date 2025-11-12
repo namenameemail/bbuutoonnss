@@ -1,1 +1,2 @@
-export {SelectButtons, SelectButtonsEventData, SelectButtonsProps, defaultGetValue, defaultGetText, SelectButtonsImperativeHandlers} from './SelectButtons';
+export {SelectButtons, defaultGetValue, defaultGetText} from './SelectButtons';
+export type {SelectButtonsEventData, SelectButtonsProps, SelectButtonsImperativeHandlers} from './SelectButtons';

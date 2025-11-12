@@ -1,1 +1,2 @@
-export {Button, ButtonEventData, ButtonProps, ButtonImperativeHandlers} from './Button';
+export {Button} from './Button';
+export type {ButtonEventData, ButtonProps, ButtonImperativeHandlers} from './Button';

@@ -2,7 +2,7 @@ import React from "react";
 import {DragWithPointerLockEvent} from "./types";
 import cn from 'classnames';
 import './DivDragWithPointerLock.css'
-import {DragEvent} from "../DivDragHandler";
+import type {DragEvent} from "../DragHandler";
 
 export interface DivDragWithPointerLockProps<TValue> {
     className?: string

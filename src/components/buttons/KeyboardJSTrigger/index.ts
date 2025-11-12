@@ -1,1 +1,2 @@
-export {KeyboardJSTrigger, KeyboardJSTriggerProps} from './KeyboardJSTrigger'
+export {KeyboardJSTrigger} from './KeyboardJSTrigger'
+export type {KeyboardJSTriggerProps} from './KeyboardJSTrigger'

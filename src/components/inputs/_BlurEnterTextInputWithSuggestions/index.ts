@@ -1,1 +1,2 @@
-export {BlurEnterTextInputWithSuggestions, BlurEnterTextInputWithSuggestionsProps} from './BlurEnterTextInputWithSuggestions'
+export {BlurEnterTextInputWithSuggestions} from './BlurEnterTextInputWithSuggestions'
+export type {BlurEnterTextInputWithSuggestionsProps} from './BlurEnterTextInputWithSuggestions'

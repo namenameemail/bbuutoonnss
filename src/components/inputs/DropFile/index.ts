@@ -1,1 +1,2 @@
-export {DropFile, DropFileProps} from './DropFile'
+export {DropFile} from './DropFile'
+export type {DropFileProps} from './DropFile'

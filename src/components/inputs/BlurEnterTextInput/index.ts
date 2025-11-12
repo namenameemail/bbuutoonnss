@@ -1,1 +1,2 @@
-export {BlurEnterTextInput, BlurEnterTextInputProps} from './BlurEnterTextInput'
+export {BlurEnterTextInput} from './BlurEnterTextInput'
+export type {BlurEnterTextInputProps} from './BlurEnterTextInput'
