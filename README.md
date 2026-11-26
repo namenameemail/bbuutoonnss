@@ -1,11 +1,34 @@
 # bbuutoonnss
-ui-components and utils library for Rasterscape
 
-Справочник по компонентам для агентов: [AGENTS.md](./AGENTS.md)
+UI components and utils for [rasterscape](https://github.com/namenameemail/rasterscape).
 
-`npm i`
-</br>
-`npm run build`
-</br>
-`npm link`
+Справочник по компонентам: [AGENTS.md](./AGENTS.md)
 
+## Install
+
+```sh
+npm i bbuutoonnss
+```
+
+```ts
+import { Button } from 'bbuutoonnss'
+import 'bbuutoonnss/style.css'
+```
+
+React 18 is a peer dependency.
+
+## Develop
+
+```sh
+npm i
+npm run build   # dist/
+npm start       # rebuild on change
+```
+
+## Release
+
+```sh
+npm version minor
+git push --follow-tags
+npm publish
+```

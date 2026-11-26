@@ -1,23 +1,42 @@
 {
    "name": "bbuutoonnss",
-   "version": "1.0.9",
-   "description": "my buttons",
-   "author": "wrreee",
+   "version": "1.1.0",
+   "description": "UI components and utils for Rasterscape",
+   "author": "namenameemail",
    "license": "MIT",
-   "repository": "wrreee/bbuutoonnss",
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/namenameemail/bbuutoonnss.git"
+   },
+   "homepage": "https://github.com/namenameemail/bbuutoonnss#readme",
    "main": "dist/index.js",
    "module": "dist/index.es.js",
    "types": "dist/index.d.ts",
+   "style": "dist/bbuutoonnss.css",
+   "exports": {
+      ".": {
+         "types": "./dist/index.d.ts",
+         "import": "./dist/index.es.js",
+         "require": "./dist/index.js"
+      },
+      "./style.css": "./dist/bbuutoonnss.css",
+      "./dist/bbuutoonnss.css": "./dist/bbuutoonnss.css",
+      "./package.json": "./package.json"
+   },
+   "sideEffects": [
+      "*.css"
+   ],
+   "files": [
+      "dist"
+   ],
    "engines": {
-      "node": ">=18",
-      "npm": ">=9"
+      "node": ">=18"
    },
    "scripts": {
       "test": "jest",
       "build": "vite build",
       "start": "vite build --watch",
-      "prepare": "npm run build",
-      "link": "npm link"
+      "prepare": "npm run build"
    },
    "dependencies": {
       "classnames": "^2.5.1",
@@ -33,7 +52,6 @@
       "@types/react-dom": "^18.3.1",
       "@vitejs/plugin-react": "^4.3.3",
       "jest": "^29.7.0",
-      "patch-package": "^8.0.0",
       "react": "^18.3.1",
       "react-dom": "^18.3.1",
       "ts-jest": "^29.2.5",
@@ -41,9 +59,6 @@
       "vite": "^6.0.1",
       "vite-plugin-dts": "^4.3.0"
    },
-   "files": [
-      "dist"
-   ],
    "browser": {
       "crypto": false
    }
