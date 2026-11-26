@@ -128,7 +128,6 @@ export class CameraService {
                 element.play();
             }
 
-            console.log(2, stream.getVideoTracks(), stream.getVideoTracks()[0]?.getCapabilities())
             return stream;
         } else {
             return null

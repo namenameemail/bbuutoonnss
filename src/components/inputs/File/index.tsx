@@ -31,13 +31,9 @@ export class File extends React.PureComponent<FileProps, FileState> {
         this.inputRef = React.createRef();
     }
 
-    handleFile = async e => {
-        try {
-            this.props.onChange?.(e.target.files);
-            this.inputRef.current.value = null;
-        } catch (e) {
-
-        }
+    handleFile = e => {
+        this.props.onChange?.(e.target.files);
+        this.inputRef.current.value = null;
     };
 
 

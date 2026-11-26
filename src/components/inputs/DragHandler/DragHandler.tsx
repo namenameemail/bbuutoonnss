@@ -34,7 +34,6 @@ const getRotatedDragEvent = (startEvent: PointerEvent, value: [number, number], 
         ? rotateArray([0, 0], value, angle)
         : value;
 
-    // console.log(eventX, eventY)
     return {
         startEvent,
         x: eventX,
@@ -130,8 +129,6 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         startEvent.current = e.nativeEvent;
         savedValue.current = saveValue;
 
-        console.log(absValue.current, startEvent.current, savedValue.current)
-
         const eventOptions: [DragEvent, PointerEvent, TValue | undefined] = [
             getRotatedDragEvent(startEvent.current, absValue.current, e.nativeEvent, angle, {isDragStart: true}),
             e.nativeEvent,
@@ -213,7 +210,6 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         absValue.current = [0, 0];
         startEvent.current = e.nativeEvent;
         savedValue.current = saveValue;
-        console.log(absValue.current, startEvent.current, savedValue.current)
 
         const eventOptions: [DragEvent, PointerEvent, TValue | undefined] = [
             getRotatedDragEvent(startEvent.current, absValue.current, e.nativeEvent, angle, {isDragStart: true}),

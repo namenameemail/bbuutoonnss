@@ -1,0 +1,11 @@
+.number-drag-pointer-lock-input {
+    display: block;
+    width: 100%;
+    touch-action: none;
+}
+
+.number-drag-pointer-lock-input .blur-text-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}

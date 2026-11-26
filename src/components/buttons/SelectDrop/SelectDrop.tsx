@@ -111,7 +111,6 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
 
         const isValueButtonActive = document.activeElement === valueButtonRef.current?.getElement()
 
-        // console.log(isActiveInside, isValueButtonActive, document.activeElement);
         if (!isActiveInside || isValueButtonActive) {
 
             setOpen(false);

@@ -29,7 +29,6 @@ export class KeyboardJSTrigger extends React.PureComponent<KeyboardJSTriggerProp
         e.preventRepeat();
         const {keyValue, codeValue, withShift, withInputs} = this.props;
 
-        // console.log(e, keyValue, codeValue);
         if (keyValue && e.key !== keyValue) {
             return;
         }
