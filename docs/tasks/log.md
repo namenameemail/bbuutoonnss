@@ -2,6 +2,14 @@
 
 Новые сверху.
 
+- 2026-11-27 23:46 — [08 Storybook](library/done/08-storybook.md)
+- 2026-11-27 23:46 — [08.06 клавиши и камера](library/done/08-storybook-06-keys-and-camera.md)
+- 2026-11-27 23:46 — [08.05 файлы и скролл](library/done/08-storybook-05-files-and-scroll.md)
+- 2026-11-27 23:46 — [08.04 поля](library/done/08-storybook-04-inputs.md)
+- 2026-11-27 23:46 — [08.03 кнопки](library/done/08-storybook-03-buttons.md)
+- 2026-11-27 23:46 — [08.02 вид интерфейса](library/done/08-storybook-02-theme.md)
+- 2026-11-27 23:46 — [08.01 запуск](library/done/08-storybook-01-shell.md)
+
 - 2026-11-27 23:07 — [07 линт](library/done/07-lint.md)
 
 - 2026-11-27 23:00 — [04 типы](library/done/04-types.md)

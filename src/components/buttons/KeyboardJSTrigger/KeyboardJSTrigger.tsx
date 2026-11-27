@@ -1,5 +1,5 @@
 import * as React from "react";
-import * as keyboardjs from "keyboardjs";
+import keyboardjs from "keyboardjs";
 
 export interface KeyboardJSTriggerProps {
     keyValue?: string
@@ -85,7 +85,7 @@ export class KeyboardJSTrigger extends React.PureComponent<KeyboardJSTriggerProp
 
 
     componentWillUnmount() {
-        if (this.props.codeValue) keyboardjs.unbind(this.props.codeValue, this.handlePress, this.handleRelease);
+        keyboardjs.unbind(this.props.codeValue || '', this.handlePress, this.handleRelease);
     }
 
     render() {

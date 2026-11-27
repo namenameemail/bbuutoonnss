@@ -1,27 +1,20 @@
 .bbuutoonn {
-    --bb-button-bg: lightgoldenrodyellow;
-    --bb-button-color: inherit;
-    --bb-button-width: 70px;
-    --bb-button-height: 20px;
-    --bb-button-font-size: 11px;
-    --bb-button-border-color: lightgrey #ababab #ababab lightgrey;
-    --bb-button-focus-outline: none;
-
-    background: var(--bb-button-bg);
-    color: var(--bb-button-color);
+    background: var(--bb-button-bg, lightgoldenrodyellow);
+    color: var(--bb-button-color, inherit);
     white-space: nowrap;
-    width: var(--bb-button-width);
-    height: var(--bb-button-height);
-    font-size: var(--bb-button-font-size);
+    width: var(--bb-button-width, 70px);
+    height: var(--bb-button-height, 20px);
+    font-size: var(--bb-button-font-size, 11px);
     border-width: 1px;
     border-style: solid;
-    border-color: var(--bb-button-border-color);
+    border-color: var(--bb-button-border-color, lightgrey #ababab #ababab lightgrey);
 }
 
 .bbuutoonn:focus {
-    outline: var(--bb-button-focus-outline);
+    outline: var(--bb-button-focus-outline, none);
 }
 
-.bbuutoonn:active {
+.bbuutoonn:active,
+.bbuutoonn_pressed {
     --bb-button-border-color: #ababab #d3d3d3 #d3d3d3 #ababab;
 }

@@ -1,0 +1,15 @@
+.hidden-scroll-story--horizontal {
+    width: 160px;
+}
+
+.hidden-scroll-story--vertical {
+    height: 80px;
+}
+
+.hidden-scroll-story__item {
+    flex: none;
+    width: 80px;
+    height: 40px;
+    background: lightgrey;
+    border: 1px solid #ababab;
+}

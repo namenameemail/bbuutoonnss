@@ -1,0 +1,11 @@
+.drop-file-story {
+    width: 160px;
+    height: 80px;
+    border: 1px solid #ababab;
+    align-items: center;
+    justify-content: center;
+}
+
+.drop-file-story .drag-n-drop-overlay {
+    background: lightgrey;
+}

@@ -7,7 +7,6 @@
 | # | Что | Файл |
 |---|-----|------|
 | 1 | Вход в репозиторий | [01-readme](01-readme.md) |
-| 8 | Storybook | [08-storybook](08-storybook/README.md) |
 
 ## Словарь
 
@@ -35,3 +34,4 @@
 | 5 | Тесты | [05-tests](done/05-tests.md) |
 | 6 | Мусор | [06-cleanup](done/06-cleanup.md) |
 | 7 | Линт | [07-lint](done/07-lint.md) |
+| 8 | Storybook | [08-storybook](done/08-storybook.md) |
