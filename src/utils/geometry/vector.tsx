@@ -1,5 +1,3 @@
-import * as React from "react";
-
 export interface Vector {
     x: number,
     y: number,

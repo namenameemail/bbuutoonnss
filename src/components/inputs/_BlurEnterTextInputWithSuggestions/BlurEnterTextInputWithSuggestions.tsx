@@ -1,10 +1,9 @@
 import * as React from "react";
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useState} from "react";
 import cn from 'classnames';
 import './BlurEnterTextInputWithSuggestions.css'
 import {useIsActive} from "../../../hooks/useIsActive";
 
-let idCounter = 0;
 //  нужно доделать
 
 export interface BlurEnterTextInputWithSuggestionsProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onChange'> {

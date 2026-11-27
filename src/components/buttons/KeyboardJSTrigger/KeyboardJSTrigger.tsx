@@ -40,7 +40,7 @@ export class KeyboardJSTrigger extends React.PureComponent<KeyboardJSTriggerProp
         }
 
         const {onPress, name} = this.props;
-        onPress && onPress(e, name, keyValue, codeValue);
+        onPress?.(e, name, keyValue, codeValue);
     };
 
     handleRelease = (e: any) => {
@@ -57,7 +57,7 @@ export class KeyboardJSTrigger extends React.PureComponent<KeyboardJSTriggerProp
         }
 
         const {onRelease, name} = this.props;
-        onRelease && onRelease(e, name, keyValue, codeValue);
+        onRelease?.(e, name, keyValue, codeValue);
     };
 
     componentDidMount() {
@@ -85,7 +85,7 @@ export class KeyboardJSTrigger extends React.PureComponent<KeyboardJSTriggerProp
 
 
     componentWillUnmount() {
-        this.props.codeValue && keyboardjs.unbind(this.props.codeValue, this.handlePress, this.handleRelease);
+        if (this.props.codeValue) keyboardjs.unbind(this.props.codeValue, this.handlePress, this.handleRelease);
     }
 
     render() {

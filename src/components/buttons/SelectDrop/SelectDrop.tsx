@@ -29,12 +29,13 @@ export interface SelectDropImperativeHandlers {
 }
 
 
-export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectDropProps>((_props, ref) => {
+export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectDropProps>(function SelectDrop(_props, ref) {
 
     const {
         className, nullText, onChange,
         onBlur, onFocus,
-        onValueBlur, onSelectBlur,
+        onValueBlur: _onValueBlur,
+        onSelectBlur,
         ...props
     } = _props;
 
@@ -66,7 +67,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
 
     const handleChange = React.useCallback((data: SelectButtonsEventData) => {
 
-        onChange && onChange(data);
+        onChange?.(data);
 
 
         if (_open && !(data.isNextValue || data.isPrevValue)) {
@@ -90,7 +91,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
     }, [handleOpen]);
 
     const handleValueButtonFocus = React.useCallback(() => {
-        timer.current && clearTimeout(timer.current);
+        if (timer.current) clearTimeout(timer.current);
         onFocus?.();
     }, [setOpen, onFocus]);
 
@@ -124,7 +125,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
     }, [setOpen, onSelectBlur, onBlur, valueButtonRef]);
 
     const handleSelectButtonFocus = React.useCallback(() => {
-        timer.current && clearTimeout(timer.current);
+        if (timer.current) clearTimeout(timer.current);
     }, [setOpen]);
 
 

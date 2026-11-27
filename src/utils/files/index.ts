@@ -19,7 +19,7 @@ export const readImageFile = (file?: Blob) => {
     return new Promise<HTMLImageElement>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (event) => {
-            var img = new Image();
+            const img = new Image();
             img.onload = () => {
                 resolve(img);
             };

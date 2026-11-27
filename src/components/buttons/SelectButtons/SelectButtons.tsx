@@ -51,7 +51,7 @@ export interface SelectButtonsImperativeHandlers {
     prevValue(e?: React.SyntheticEvent<HTMLButtonElement>): void
 }
 
-export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, SelectButtonsProps>((props, ref) => {
+export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, SelectButtonsProps>(function SelectButtons(props, ref) {
     const {
         className,
         itemClassName,
@@ -93,7 +93,7 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
             newValue = null
         }
 
-        onChange && onChange({
+        onChange?.({
             value: newValue,
             e, item, items, name
         });
@@ -109,7 +109,7 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
 
     const timer = React.useRef<NodeJS.Timeout | undefined>(undefined);
     const handleFocus = React.useCallback(() => {
-        timer.current && clearTimeout(timer.current);
+        if (timer.current) clearTimeout(timer.current);
 
         onFocus?.();
     }, [onFocus, timer.current]);
@@ -162,7 +162,7 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
                     : getValue(nextValueItem);
             }
 
-            onChange && onChange({
+            onChange?.({
                 value: newValue,
                 e,
                 item: nextValueItem,
@@ -178,29 +178,29 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
 
             if (currentValueIndex === -1) {
                 const item = items[items.length - 1];
-                let newValue = getValue(item);
+                const newValue = getValue(item);
 
-                onChange && onChange({
+                onChange?.({
                     value: newValue,
                     e, item, items, name,
                     isPrevValue
                 });
             } else if (currentValueIndex === 0) {
                 const item = items[items.length - 1];
-                let newValue = nullAble
+                const newValue = nullAble
                     ? null
                     : getValue(item);
 
-                onChange && onChange({
+                onChange?.({
                     value: newValue,
                     e, item, items, name,
                     isPrevValue
                 });
             } else if (currentValueIndex <= items.length - 1) {
                 const item = items[currentValueIndex - 1];
-                let newValue = getValue(item);
+                const newValue = getValue(item);
 
-                onChange && onChange({
+                onChange?.({
                     value: newValue,
                     e, item, items, name,
                     isPrevValue

@@ -1,12 +1,12 @@
-import {DependencyList, useCallback, useEffect} from "react";
+import {DependencyList, useEffect} from "react";
 
 export const useKeydown = (callback: (event: KeyboardEvent) => void, deps: DependencyList) => {
-    const handler = useCallback(callback, deps);
     useEffect(() => {
-        document.addEventListener("keydown", handler);
+        document.addEventListener("keydown", callback);
 
         return () => {
-            document.removeEventListener("keydown", handler);
+            document.removeEventListener("keydown", callback);
         };
-    }, [handler]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, deps);
 }

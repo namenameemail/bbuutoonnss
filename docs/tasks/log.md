@@ -2,6 +2,8 @@
 
 Новые сверху.
 
+- 2026-11-27 23:07 — [07 линт](library/done/07-lint.md)
+
 - 2026-11-27 23:00 — [04 типы](library/done/04-types.md)
 
 - 2026-11-27 17:35 — [03 список, камера, фокус](library/done/03-select-and-camera.md)

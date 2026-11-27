@@ -15,7 +15,7 @@ export const useDrag = (
     const [isDragging, setIsDragging] = React.useState<boolean>(false)
 
     const movePointHandler = React.useCallback((vec: Vector, e: MouseEvent) => {
-        startValue && onChange(vectorAdd(startValue, vectorMul(vec, 1 / scale)), e)
+        if (startValue) onChange(vectorAdd(startValue, vectorMul(vec, 1 / scale)), e)
     }, [startValue, onChange, scale])
 
     const upPointHandler = React.useCallback((_vec: Vector, e: MouseEvent) => {

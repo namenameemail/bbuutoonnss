@@ -21,11 +21,9 @@ export interface ButtonSelectProps extends ButtonProps {
     onMouseLeave?(data?: ButtonSelectEventData): void
 }
 
-export interface ButtonSelectImperativeHandlers extends ButtonImperativeHandlers {
+export type ButtonSelectImperativeHandlers = ButtonImperativeHandlers
 
-}
-
-export const ButtonSelect = React.forwardRef<ButtonSelectImperativeHandlers, ButtonSelectProps>((_props, ref) => {
+export const ButtonSelect = React.forwardRef<ButtonSelectImperativeHandlers, ButtonSelectProps>(function ButtonSelect(_props, ref) {
 
     const {
         className,
@@ -44,7 +42,7 @@ export const ButtonSelect = React.forwardRef<ButtonSelectImperativeHandlers, But
 
     React.useImperativeHandle(ref, () => ({
         focus: () => {
-            !disabled && buttonRef.current?.focus();
+            if (!disabled) buttonRef.current?.focus();
         },
         blur: () => {
             buttonRef.current?.blur();
@@ -53,7 +51,7 @@ export const ButtonSelect = React.forwardRef<ButtonSelectImperativeHandlers, But
             return buttonRef.current?.getElement() ?? null;
         },
         click: (e?: React.MouseEvent<HTMLButtonElement>) => {
-            !disabled && buttonRef.current?.click(e);
+            if (!disabled) buttonRef.current?.click(e);
         }
     }), [buttonRef, disabled, value]);
 

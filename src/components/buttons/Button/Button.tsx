@@ -53,7 +53,7 @@ export interface ButtonImperativeHandlers {
     click(e?: React.MouseEvent<HTMLButtonElement>): void
 }
 
-export const Button = React.forwardRef<ButtonImperativeHandlers, ButtonProps>((props, ref) => {
+export const Button = React.forwardRef<ButtonImperativeHandlers, ButtonProps>(function Button(props, ref) {
 
     const {
         children,
