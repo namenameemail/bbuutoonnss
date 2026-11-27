@@ -34,5 +34,5 @@
 }
 
 .bbuutoonn-select-drop .bbuutoonn {
-    width: auto;
+    --bb-button-width: auto;
 }
