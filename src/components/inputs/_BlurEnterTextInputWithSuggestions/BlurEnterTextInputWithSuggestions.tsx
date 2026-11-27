@@ -36,19 +36,20 @@ export function BlurEnterTextInputWithSuggestions(props: BlurEnterTextInputWithS
     const [current, setCurrent] = useState<number>(-1)
     const [_value, setValue] = useState<string>('');
 
-    const handleChange = React.useCallback((e) => {
+    const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         setValue(e.target.value);
     }, []);
 
-    const handleKeyDown = React.useCallback((e) => {
+    const handleKeyDown = React.useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         if (changeOnEnter && e.key === 'Enter') {
-            if (current !== -1) {
+            if (current !== -1 && strings) {
                 onChange(strings[current], name);
                 setCurrent(-1);
             } else {
                 onChange(_value, name);
             }
         }
+        if (!strings) return
         if (e.key === 'ArrowUp') {
             e.preventDefault()
             setCurrent(current !== -1 ? (current - 1 + strings.length) % strings.length : (strings.length - 1));

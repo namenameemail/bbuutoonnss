@@ -3,7 +3,7 @@ import './inputFile.css';
 import cn from 'classnames'
 
 export interface FileProps {
-    onChange(image)
+    onChange?(files: FileList | null): void
 
     name: string
     className?: string
@@ -12,32 +12,24 @@ export interface FileProps {
     autofocus?: boolean
     autoblur?: boolean
 
-    onMouseEnter?(e)
-    onMouseMove?(e)
-    onMouseLeave?(e)
+    onMouseEnter?(e: React.MouseEvent<HTMLDivElement>): void
+    onMouseMove?(e: React.MouseEvent<HTMLDivElement>): void
+    onMouseLeave?(e: React.MouseEvent<HTMLDivElement>): void
 }
 
-export interface FileState {
+export class File extends React.PureComponent<FileProps> {
 
-}
+    inputRef = React.createRef<HTMLInputElement>();
 
-export class File extends React.PureComponent<FileProps, FileState> {
-
-    inputRef;
-
-    constructor(props) {
-        super(props);
-
-        this.inputRef = React.createRef();
-    }
-
-    handleFile = e => {
+    handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
         this.props.onChange?.(e.target.files);
-        this.inputRef.current.value = null;
+        if (this.inputRef.current) {
+            this.inputRef.current.value = '';
+        }
     };
 
 
-    handleMouseEnter = e => {
+    handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
 
         const { autofocus, onMouseEnter } = this.props;
         if (autofocus)
@@ -47,7 +39,7 @@ export class File extends React.PureComponent<FileProps, FileState> {
 
     }
 
-    handleMove = e => {
+    handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
         const { autofocus, onMouseMove } = this.props;
         if (autofocus && document.activeElement !== this.inputRef.current)
             this.inputRef.current?.focus();
@@ -56,7 +48,7 @@ export class File extends React.PureComponent<FileProps, FileState> {
 
     }
 
-    handleMouseLeave = e => {
+    handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
         const { autoblur, onMouseLeave } = this.props;
         if (autoblur)
             this.inputRef.current?.blur();

@@ -1,6 +1,6 @@
 export const quadNumberFormat =
     (arr: string) =>
-        (string, offset) => string
+        (string: string, offset: number) => string
             .split(((0 + offset) % 4).toString()).join(arr[0])
             .split(((1 + offset) % 4).toString()).join(arr[1])
             .split(((2 + offset) % 4).toString()).join(arr[2])

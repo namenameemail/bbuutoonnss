@@ -5,7 +5,7 @@ export interface Vector {
     y: number,
 }
 
-export const createVector = (x, y): Vector => ({x, y});
+export const createVector = (x: number, y: number): Vector => ({x, y});
 export const vectorAdd = (v1: Vector, v2: Vector | number) => {
     return typeof v2 === 'object' ? createVector(
         v1?.x + (v2 as Vector)?.x,

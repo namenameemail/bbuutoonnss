@@ -36,7 +36,7 @@ export function BlurEnterTextInput(props: BlurEnterTextInputProps) {
     const [_value, setValue] = useState<string>('');
     const _datalistId = useMemo<string>(() => 'input-datalist-' + (idCounter++), []);
 
-    const handleChange = React.useCallback((e) => {
+    const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value
         setValue(value);
         if (changeOnChange) {
@@ -44,14 +44,14 @@ export function BlurEnterTextInput(props: BlurEnterTextInputProps) {
         }
     }, [changeOnChange, onChange, name]);
 
-    const handleKeyDown = React.useCallback((e) => {
+    const handleKeyDown = React.useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         if (changeOnEnter && e.key === 'Enter') {
             onChange(_value, name);
         }
 
     }, [onChange, changeOnEnter, _value, name]);
 
-    const handleBlur = React.useCallback((e) => {
+    const handleBlur = React.useCallback((e: React.FocusEvent<HTMLInputElement>) => {
         if (changeOnBlur) {
             onChange(_value, name);
         } else if (resetOnBlur) {

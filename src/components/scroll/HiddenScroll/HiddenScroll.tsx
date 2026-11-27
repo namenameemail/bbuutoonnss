@@ -1,27 +1,15 @@
 import * as React from 'react'
 import classNames from 'classnames'
-import { applyAxisWheelScroll, type WheelSkipReason } from './wheelAxis'
+import { applyAxisWheelScroll } from './wheelAxis'
 import './HiddenScroll.css'
 
 export type HiddenScrollDirection = 'horizontal' | 'vertical'
-
-export interface HiddenScrollWheelDebugInfo {
-    deltaX: number
-    deltaY: number
-    combinedDelta: number
-    scrollPositionBefore: number
-    scrollPositionAfter: number
-    prevented: boolean
-    handled: boolean
-    skipReason?: WheelSkipReason
-}
 
 export interface HiddenScrollProps {
     direction?: HiddenScrollDirection
     className?: string
     trackClassName?: string
     wheelToScroll?: boolean
-    onWheelDebug?: (info: HiddenScrollWheelDebugInfo) => void
     children: React.ReactNode
 }
 
@@ -30,7 +18,6 @@ export const HiddenScroll = React.forwardRef<HTMLDivElement, HiddenScrollProps>(
     className,
     trackClassName,
     wheelToScroll,
-    onWheelDebug,
     children,
 }, ref) => {
     const scrollRef = React.useRef<HTMLDivElement | null>(null)
@@ -66,37 +53,16 @@ export const HiddenScroll = React.forwardRef<HTMLDivElement, HiddenScrollProps>(
             )
 
             if (result.skipReason === 'no-overflow' || result.skipReason === 'zero-delta') {
-                onWheelDebug?.({
-                    deltaX: event.deltaX,
-                    deltaY: event.deltaY,
-                    combinedDelta: result.combinedDelta,
-                    scrollPositionBefore: result.scrollPositionBefore,
-                    scrollPositionAfter: result.scrollPositionAfter,
-                    prevented: result.prevented,
-                    handled: result.handled,
-                    skipReason: result.skipReason,
-                })
                 return
             }
 
             event.preventDefault()
-
-            onWheelDebug?.({
-                deltaX: event.deltaX,
-                deltaY: event.deltaY,
-                combinedDelta: result.combinedDelta,
-                scrollPositionBefore: result.scrollPositionBefore,
-                scrollPositionAfter: result.scrollPositionAfter,
-                prevented: result.prevented,
-                handled: result.handled,
-                skipReason: result.skipReason,
-            })
         }
 
         scrollEl.addEventListener('wheel', onWheel, { passive: false })
 
         return () => scrollEl.removeEventListener('wheel', onWheel)
-    }, [direction, resolvedWheelToScroll, onWheelDebug])
+    }, [direction, resolvedWheelToScroll])
 
     return (
         <div

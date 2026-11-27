@@ -37,7 +37,6 @@ export function NumberDragPointerLockInput(props: NumberDragPointerLockInputProp
         disabled,
         placeholder,
         title,
-        onDebug,
         dragPixelsPerStep = 1,
         ...inputProps
     } = props
@@ -49,17 +48,8 @@ export function NumberDragPointerLockInput(props: NumberDragPointerLockInputProp
         )
         const nextValue = clampNumber(savedValue + delta, min, max)
 
-        onDebug?.({
-            event: 'drag',
-            previousValue: savedValue,
-            nextValue,
-            delta,
-            isDragStart: event.isDragStart,
-            isDragEnd: event.isDragEnd,
-        })
-
         onChange(nextValue)
-    }, [onChange, direction, min, max, onDebug, dragPixelsPerStep])
+    }, [onChange, direction, min, max, dragPixelsPerStep])
 
     const handleInputChange = useCallback((nextValue: number | undefined) => {
         const numericValue = typeof nextValue === 'number' && Number.isFinite(nextValue)
@@ -72,14 +62,8 @@ export function NumberDragPointerLockInput(props: NumberDragPointerLockInputProp
 
         const clamped = clampNumber(numericValue, min, max)
 
-        onDebug?.({
-            event: 'commit',
-            nextValue: clamped,
-            value,
-        })
-
         onChange(clamped)
-    }, [onChange, min, max, onDebug, value])
+    }, [onChange, min, max])
 
     return (
         <DragHandler<number>
@@ -93,7 +77,6 @@ export function NumberDragPointerLockInput(props: NumberDragPointerLockInputProp
                 {...inputProps}
                 value={value}
                 onChange={handleInputChange}
-                onDebug={onDebug}
                 changeOnChange={inputProps.changeOnChange ?? false}
                 changeOnBlur={inputProps.changeOnBlur ?? true}
                 changeOnEnter={inputProps.changeOnEnter ?? true}

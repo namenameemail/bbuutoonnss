@@ -21,18 +21,18 @@ export interface CameraServiceInitParams {
 
 export class CameraService {
 
-    isOn: boolean;
-    isPause: boolean;
+    isOn = false;
+    isPause = false;
 
-    width: number;
-    height: number;
+    width = 0;
+    height = 0;
 
-    stream: MediaStream | null;
+    stream: MediaStream | null = null;
 
-    videoElement: HTMLVideoElement;
-    canvasElement: HTMLCanvasElement;
-    canvasContext: CanvasRenderingContext2D | null;
-    device: MediaDeviceInfo | null;
+    videoElement!: HTMLVideoElement;
+    canvasElement!: HTMLCanvasElement;
+    canvasContext: CanvasRenderingContext2D | null = null;
+    device: MediaDeviceInfo | null = null;
 
     init(params: CameraServiceInitParams) {
         this.width = params.width;

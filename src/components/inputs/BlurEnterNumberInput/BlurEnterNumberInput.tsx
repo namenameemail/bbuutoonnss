@@ -3,8 +3,6 @@ import {useEffect, useRef, useState} from "react";
 import cn from 'classnames';
 import './BlurEnterNumberInput.css';
 
-export type NumberInputDebugHandler = (meta: Record<string, unknown>) => void
-
 export interface BlurEnterInputProps extends Omit<React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, 'onChange'> {
     className?: string
     value: number | undefined
@@ -13,7 +11,6 @@ export interface BlurEnterInputProps extends Omit<React.DetailedHTMLProps<React.
     changeOnChange?: boolean
     resetOnBlur?: boolean
     changeOnEnter?: boolean
-    onDebug?: NumberInputDebugHandler
 }
 
 function valueToDraft(value: number | undefined): string {
@@ -40,7 +37,6 @@ export function BlurEnterNumberInput(props: BlurEnterInputProps) {
         changeOnChange,
         resetOnBlur,
         changeOnEnter,
-        onDebug,
         ...restProps
     } = props;
 
@@ -56,85 +52,47 @@ export function BlurEnterNumberInput(props: BlurEnterInputProps) {
         }
     }, [onChange]);
 
-    const handleChange = React.useCallback((e) => {
+    const handleChange = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const raw = e.target.value
         setDraft(raw)
 
         const parsed = parseDraft(raw)
 
-        onDebug?.({
-            event: 'change',
-            draft: raw,
-            parsed,
-            value,
-            changeOnChange,
-            focused: isFocusedRef.current,
-        })
-
         if (changeOnChange && parsed !== undefined) {
             onChange(parsed)
         }
-    }, [changeOnChange, onChange, onDebug, value]);
+    }, [changeOnChange, onChange]);
 
-    const handleKeyDown = React.useCallback((e) => {
+    const handleKeyDown = React.useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
         if (changeOnEnter && e.key === 'Enter') {
-            onDebug?.({
-                event: 'enter',
-                draft,
-                parsed: parseDraft(draft),
-                value,
-            })
             commitDraft(draft)
         }
-    }, [commitDraft, changeOnEnter, draft, onDebug, value]);
+    }, [commitDraft, changeOnEnter, draft]);
 
     const handleBlur = React.useCallback(() => {
         isFocusedRef.current = false
 
         const parsed = parseDraft(draft)
         const valueDraft = valueToDraft(value)
-        let action = 'noop'
 
         if (changeOnBlur) {
             if (parsed !== undefined && parsed !== value) {
                 onChange(parsed)
-                action = 'commit'
             } else if (draft !== valueDraft) {
                 setDraft(valueDraft)
-                action = 'sync-to-value'
             }
         } else if (resetOnBlur) {
             setDraft(valueDraft)
-            action = 'reset'
         } else if (draft !== valueDraft) {
             setDraft(valueDraft)
-            action = 'sync-to-value'
         }
 
-        onDebug?.({
-            event: 'blur',
-            draft,
-            parsed,
-            value,
-            action,
-            changeOnBlur,
-            resetOnBlur,
-            focused: false,
-        })
-
         lastPropValueRef.current = value
-    }, [changeOnBlur, resetOnBlur, commitDraft, draft, onChange, onDebug, value]);
+    }, [changeOnBlur, resetOnBlur, draft, onChange, value]);
 
     const handleFocus = React.useCallback(() => {
         isFocusedRef.current = true
-
-        onDebug?.({
-            event: 'focus',
-            draft,
-            value,
-            focused: true,
-        })
-    }, [draft, onDebug, value]);
+    }, []);
 
     useEffect(() => {
         if (!isFocusedRef.current) {
@@ -144,14 +102,6 @@ export function BlurEnterNumberInput(props: BlurEnterInputProps) {
                 setDraft(nextDraft)
             }
 
-            onDebug?.({
-                event: 'value-sync',
-                reason: 'unfocused',
-                draft: nextDraft,
-                value,
-                previousValue: lastPropValueRef.current,
-                focused: false,
-            })
             lastPropValueRef.current = value
             return
         }
@@ -168,19 +118,10 @@ export function BlurEnterNumberInput(props: BlurEnterInputProps) {
             if (draft !== nextDraft) {
                 setDraft(nextDraft)
             }
-
-            onDebug?.({
-                event: 'value-sync',
-                reason: 'external-while-focused',
-                draft: nextDraft,
-                value,
-                previousValue: previousPropValue,
-                focused: true,
-            })
         }
 
         lastPropValueRef.current = value
-    }, [value, draft, onDebug]);
+    }, [value, draft]);
 
     return (
         <input

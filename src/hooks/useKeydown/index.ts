@@ -1,7 +1,7 @@
-import {useCallback, useEffect} from "react";
+import {DependencyList, useCallback, useEffect} from "react";
 
-export const useKeydown = (callbackF, callbackDep) => {
-    const handler = useCallback(callbackF, callbackDep);
+export const useKeydown = (callback: (event: KeyboardEvent) => void, deps: DependencyList) => {
+    const handler = useCallback(callback, deps);
     useEffect(() => {
         document.addEventListener("keydown", handler);
 

@@ -11,23 +11,21 @@ import "./SelectDrop.css";
 import {Button, ButtonImperativeHandlers} from "../Button";
 
 export interface SelectDropProps extends SelectButtonsProps {
-    open?: boolean
+    onValueMouseEnter?(): void
 
-    onValueMouseEnter?()
-
-    onValueMouseLeave?()
+    onValueMouseLeave?(): void
 
     nullText?: string;
 
-    onValueBlur?()
+    onValueBlur?(): void
 
-    onSelectBlur?()
+    onSelectBlur?(): void
 }
 
 export interface SelectDropImperativeHandlers {
-    open()
+    open(): void
 
-    focus()
+    focus(): void
 }
 
 
@@ -37,7 +35,6 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
         className, nullText, onChange,
         onBlur, onFocus,
         onValueBlur, onSelectBlur,
-        open,
         ...props
     } = _props;
 
@@ -55,7 +52,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
         },
     }))
 
-    const handleOpen = React.useCallback((e?) => {
+    const handleOpen = React.useCallback(() => {
         setOpen(true);
         setTimeout(() => {
             const resp = selectButtonsRef.current?.focus();
@@ -85,7 +82,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
 
     const timer = React.useRef<NodeJS.Timeout | undefined>(undefined);
 
-    const handleKeyPress = React.useCallback((e) => {
+    const handleKeyPress = React.useCallback((e: React.KeyboardEvent<HTMLButtonElement>) => {
         if (e.key === 'Enter') {
             e.stopPropagation();
             handleOpen();
@@ -131,21 +128,21 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
     }, [setOpen]);
 
 
-    const handleKeyDown = React.useCallback((e) => {
-        let i = 0;
-        if (e.keyCode === 38 || e.keyCode === 37) {
-            i = 1;
-        } else if (e.keyCode === 40 || e.keyCode === 39) {
-            i = -1
+    const handleKeyDown = React.useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
+        let direction = 0;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            direction = 1;
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            direction = -1
         }
 
-        if (!i) return;
+        if (!direction || _open) return;
 
-        if (i < 0)
-            !_open && !open && selectButtonsRef.current?.nextValue()
+        if (direction < 0)
+            selectButtonsRef.current?.nextValue()
         else
-            !_open && !open && selectButtonsRef.current?.prevValue()
-    }, [selectButtonsRef, _open, open]);
+            selectButtonsRef.current?.prevValue()
+    }, [selectButtonsRef, _open]);
 
     const {
         value,
@@ -171,7 +168,7 @@ export const SelectDrop = React.forwardRef<SelectDropImperativeHandlers, SelectD
         <div
             ref={containerRef}
             className={classNames(className, "bbuutoonn-select-drop", {
-                'bbuutoonn-select-drop_open': open || _open,
+                'bbuutoonn-select-drop_open': _open,
             })}
             onMouseLeave={handleMouseLeave}
             onKeyDown={handleKeyDown}

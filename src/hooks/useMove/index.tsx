@@ -12,11 +12,11 @@ export const useMove = (
     React.useEffect(() => {
         if (startPoint) {
 
-            const moveHandler = (e) => {
+            const moveHandler = (e: MouseEvent) => {
                 onMove(createVector(e.pageX - startPoint.x, e.pageY - startPoint.y), e);
             };
 
-            const upHandler = (e) => {
+            const upHandler = (e: MouseEvent) => {
                 onUp?.(createVector(e.pageX - startPoint.x, e.pageY - startPoint.y), e);
                 setStartPoint(null);
                 document.removeEventListener('mouseup', upHandler);
@@ -30,7 +30,7 @@ export const useMove = (
         }
     }, [startPoint, onMove, onUp]);
 
-    const startMove = React.useCallback((e) => {
+    const startMove = React.useCallback((e: MouseEvent) => {
         setStartPoint({x: e.pageX, y: e.pageY});
     }, []);
 

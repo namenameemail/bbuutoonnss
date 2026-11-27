@@ -16,7 +16,7 @@ src/
 └── utils/           # файлы, геометрия, мелкие хелперы
 ```
 
-Префикс `_` у папок (`_DivDragHandler`, `_BlurEnterTextInputWithSuggestions`) — внутренние или экспериментальные варианты. Из пакета они не экспортируются.
+Префикс `_` у папки (`_BlurEnterTextInputWithSuggestions`) — незавершённый вариант. Из пакета он не экспортируется.
 
 ## Скролл (`components/scroll/`)
 
@@ -43,7 +43,6 @@ src/
 |-----------|------------|
 | **BlurEnterNumberInput** | Числовой input с отложенным коммитом: `changeOnBlur`, `changeOnEnter`, `resetOnBlur`. Локальный стейт до подтверждения. |
 | **BlurEnterTextInput** | Текстовый input с тем же паттерном и опциональный `datalist`. `changeOnChange` для мгновенного обновления. |
-| **BlurEnterTextInputWithSuggestions** | Текстовый input и выпадающие подсказки из `strings`. Навигация ↑↓, Enter выбирает. В коде помечен как незавершённый. |
 | **DragHandler** | Div-область для pointer-drag. События `onDragStart`/`onDrag`/`onDragEnd`/`onChange` с `DragEvent` (x, y, startEvent). Поддержка `angle` (поворот координат), `pointerLock`, `saveValue`. Это основной drag-компонент пакета. |
 | **DropFile** | Зона drag-and-drop файлов. `onDrop(files)`, визуальный state `drag`. |
 | **File** | Скрытый `<input type="file">` за кастомной кнопкой (`children`). `onChange(files)`, `autofocus`/`autoblur` при hover. |
@@ -54,9 +53,7 @@ src/
 
 | Компонент | Назначение |
 |-----------|------------|
-| **_DivDragHandler** | Старая версия drag на `MouseEvent` (pageX/pageY). Заменён на `DragHandler` (PointerEvent). |
-| **_DivDragHandler2** | Упрощённый drag без `onChange`; используется только в children form. |
-| **_DivDragWithPointerLock** | Drag через `requestPointerLock` на canvas. Накопление `movementX/Y`. |
+| **_BlurEnterTextInputWithSuggestions** | Текстовый input и выпадающие подсказки из `strings`. Навигация ↑↓, Enter выбирает. Незавершён, в пакет не входит. |
 
 ## CameraService (`components/CameraService/`)
 

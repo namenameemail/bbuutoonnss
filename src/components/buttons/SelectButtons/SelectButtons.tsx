@@ -1,6 +1,6 @@
 import * as React from "react";
 import classNames from "classnames";
-import {ButtonSelect} from "../ButtonSelect";
+import {ButtonSelect, ButtonSelectEventData} from "../ButtonSelect";
 import {ButtonEventData} from "../Button";
 
 export interface SelectButtonsEventData extends ButtonEventData {
@@ -22,33 +22,33 @@ export interface SelectButtonsProps {
     br?: number
     width?: number
 
-    onChange?(data?: SelectButtonsEventData)
+    onChange?(data?: SelectButtonsEventData): void
 
-    onBlur?()
+    onBlur?(): void
 
-    onFocus?()
+    onFocus?(): void
 
-    onItemClick?(data?: SelectButtonsEventData)
+    onItemClick?(data?: SelectButtonsEventData): void
 
-    onItemMouseEnter?(data?: SelectButtonsEventData)
+    onItemMouseEnter?(data?: ButtonSelectEventData): void
 
-    onItemMouseLeave?(data?: SelectButtonsEventData)
+    onItemMouseLeave?(data?: ButtonSelectEventData): void
 
-    getValue?(item?: any)
+    getValue?(item?: any): any
 
-    getText?(item?: any)
+    getText?(item?: any): any
 
 }
 
-export const defaultGetValue = (item) => item?.value;
-export const defaultGetText = (item) => item?.text;
+export const defaultGetValue = (item?: any) => item?.value;
+export const defaultGetText = (item?: any) => item?.text;
 
 export interface SelectButtonsImperativeHandlers {
-    focus(e?: any): boolean
+    focus(): boolean
 
-    nextValue()
+    nextValue(e?: React.SyntheticEvent<HTMLButtonElement>): void
 
-    prevValue()
+    prevValue(e?: React.SyntheticEvent<HTMLButtonElement>): void
 }
 
 export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, SelectButtonsProps>((props, ref) => {
@@ -75,16 +75,18 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
 
 
     const arrLength = items.length;
-    const [elRefs, setElRefs] = React.useState(Array(arrLength).fill(null).map((_, i) => React.createRef()));
+    type ButtonSelectHandle = React.ElementRef<typeof ButtonSelect>
+    const [elRefs, setElRefs] = React.useState<React.RefObject<ButtonSelectHandle>[]>(
+        () => Array.from({ length: arrLength }, () => React.createRef<ButtonSelectHandle>())
+    );
 
     React.useEffect(() => {
-        // add or remove refs
         setElRefs(elRefs => (
-            Array(arrLength).fill(null).map((_, i) => elRefs[i] || React.createRef())
+            Array.from({ length: arrLength }, (_, i) => elRefs[i] || React.createRef<ButtonSelectHandle>())
         ));
     }, [arrLength]);
 
-    const handleClick = React.useCallback(({value: item, selected, e}) => {
+    const handleClick = React.useCallback(({value: item, e}: ButtonSelectEventData) => {
         let newValue = getValue(item);
 
         if (nullAble && value === newValue) {
@@ -121,32 +123,25 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
 
     React.useImperativeHandle(ref, () => ({
         focus: () => {
-            const selectedButton = divRef?.current?.getElementsByClassName('button-select-selected')[0] as HTMLElement;
+            const selectedIndex = items.findIndex((item) => getValue(item) === value);
+            const targetIndex = selectedIndex >= 0 ? selectedIndex : 0;
+            const target = elRefs[targetIndex]?.current;
 
-            if (selectedButton) {
-                selectedButton.focus();
-
-                return true;
-
-            } else {
-                const firstButton = divRef?.current?.getElementsByClassName('button')[0] as HTMLElement;
-
-                if (firstButton) {
-                    firstButton.focus();
-                    return true;
-                } else {
-                    return false;
-                }
+            if (!target) {
+                return false;
             }
+
+            target.focus();
+            return true;
         },
-        nextValue: (e?) => {
+        nextValue: (e?: React.SyntheticEvent<HTMLButtonElement>) => {
             const isNextValue = true;
 
             const currentValueIndex = items.findIndex((item) => getValue(item) === value);
 
             let newValue;
             let nextValueItem;
-            let nextValueIndex;
+            let nextValueIndex = 0;
 
             if (currentValueIndex === -1) {
                 nextValueIndex = 0;
@@ -175,9 +170,9 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
                 isNextValue
             });
 
-            (elRefs[nextValueIndex]?.current as any)?.focus();
+            elRefs[nextValueIndex]?.current?.focus();
         },
-        prevValue: (e?) => {
+        prevValue: (e?: React.SyntheticEvent<HTMLButtonElement>) => {
             const isPrevValue = true;
             const currentValueIndex = items.findIndex((item) => getValue(item) === value);
 
@@ -212,7 +207,7 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
                 });
             }
         }
-    }), [value, handleFocus, items, nullAble, elRefs]);
+    }), [value, handleFocus, items, nullAble, elRefs, getValue]);
 
     return (
         <div
@@ -223,6 +218,7 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
             <div className={"select-bbuutoonnss__items"}>
                 {items.map((item, index) => (
                     <ButtonSelect
+                        ref={elRefs[index]}
                         className={itemClassName?.(item)}
                         name={`${name}.${getValue(item)}`}
                         width={width}

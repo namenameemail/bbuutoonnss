@@ -8,7 +8,7 @@ export function useClickOutside<T extends HTMLElement = HTMLElement>(
     mouseEvent: 'mousedown' | 'mouseup' = 'mousedown',
 ): void {
     useEffect(() => {
-        const _handler = (event) => {
+        const _handler = (event: MouseEvent) => {
             const el = ref?.current
 
             // Do nothing if clicking ref's element or descendent elements

@@ -47,7 +47,7 @@ enum PointerMode {
     Lock = 'lock'
 }
 
-export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, ref) {
+export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, ref: React.ForwardedRef<DragHandlerImperativeHandler>) {
 
     const {
         className,
@@ -75,7 +75,7 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
     const [isActive, {handleActivate, handleDeactivate}] = useIsActive();
 
     const absValue = React.useRef<[number, number]>([0, 0]);
-    const startEvent = React.useRef<PointerEvent>(null);
+    const startEvent = React.useRef<PointerEvent | null>(null);
     const savedValue = React.useRef<TValue | undefined>(saveValue);
 
     // LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK LOCK
@@ -98,7 +98,7 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         }
     }, [absValue, startEvent, onDrag, onChange, savedValue, angle]);
 
-    const upHandlerPointerLock = React.useCallback((e) => {
+    const upHandlerPointerLock = React.useCallback((e: PointerEvent) => {
         if (startEvent.current) {
             onDragEnd?.(
                 getRotatedDragEvent(startEvent.current, absValue.current, e, angle, {isDragEnd: true}),
@@ -118,11 +118,11 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         // absValue.current = [0, 0];
         // savedValue.current = saveValue;
 
-        onMouseUp?.(e)
+        onMouseUp?.(e as unknown as React.MouseEvent<HTMLDivElement>)
     }, [onMouseUp, absValue, moveHandlerPointerLock, saveValue, angle, handleDeactivate, onDragEnd, onChange]);
 
     const handlerDownPointerLock = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-        canvasRef.current.requestPointerLock()
+        canvasRef.current?.requestPointerLock()
         handleActivate(PointerMode.Lock);
 
         absValue.current = [0, 0];
@@ -171,7 +171,7 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         }
     }, [absValue, startEvent, onDrag, onChange, savedValue, angle]);
 
-    const upHandlerPointer = React.useCallback((e) => {
+    const upHandlerPointer = React.useCallback((e: PointerEvent) => {
         handleDeactivate();
 
         if (startEvent.current) {
@@ -188,7 +188,7 @@ export function DragHandlerComponent<TValue>(props: DragHandlerProps<TValue>, re
         // absValue.current = [0, 0];
         // savedValue.current = saveValue;
 
-        onMouseUp?.(e)
+        onMouseUp?.(e as unknown as React.MouseEvent<HTMLDivElement>)
     }, [onMouseUp, absValue, moveHandlerPointer, savedValue, angle, handleDeactivate, onDragEnd, onChange]);
 
     useEffect(() => {

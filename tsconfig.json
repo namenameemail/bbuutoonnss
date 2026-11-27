@@ -9,8 +9,6 @@
       "declaration": true,
       "resolveJsonModule": true,
       "noEmit": true,
-      "noImplicitAny": false,
-      "strictNullChecks": false,
 
       "target": "es5",
       "module": "esnext",
@@ -31,6 +29,8 @@
       "dist",
       "vite.config.ts",
       "webpack.config.js",
-      "jest.config.js"
+      "jest.config.js",
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx"
    ]
 }

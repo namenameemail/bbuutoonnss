@@ -8,15 +8,15 @@ export const saveFile = (filename: string, dataURL: string) => {
     document.body.removeChild(link);
 };
 
-export const saveJson = (filename, obj) => {
+export const saveJson = (filename: string, obj: unknown) => {
 
     const dataURL = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(obj));
 
     saveFile(`${filename}.json`, dataURL);
 };
 
-export const readImageFile = (file) => {
-    return new Promise((resolve, reject) => {
+export const readImageFile = (file?: Blob) => {
+    return new Promise<HTMLImageElement>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (event) => {
             var img = new Image();
@@ -24,7 +24,10 @@ export const readImageFile = (file) => {
                 resolve(img);
             };
             img.onerror = reject;
-            img.src = event.target.result as string;
+            const result = event.target?.result;
+            if (typeof result === 'string') {
+                img.src = result;
+            }
         };
         if (file) {
             reader.readAsDataURL(file);

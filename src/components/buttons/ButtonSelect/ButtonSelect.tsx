@@ -10,22 +10,22 @@ export interface ButtonSelectEventData extends ButtonEventData {
 export interface ButtonSelectProps extends ButtonProps {
     selected?: boolean
 
-    onClick?(data?: ButtonSelectEventData)
+    onClick?(data?: ButtonSelectEventData): void
 
-    onMouseDown?(data?: ButtonSelectEventData)
+    onMouseDown?(data?: ButtonSelectEventData): void
 
-    onMouseUp?(data?: ButtonSelectEventData)
+    onMouseUp?(data?: ButtonSelectEventData): void
 
-    onMouseEnter?(data?: ButtonSelectEventData)
+    onMouseEnter?(data?: ButtonSelectEventData): void
 
-    onMouseLeave?(data?: ButtonSelectEventData)
+    onMouseLeave?(data?: ButtonSelectEventData): void
 }
 
-export interface ButtonSelectimperativeHandlers extends ButtonImperativeHandlers {
+export interface ButtonSelectImperativeHandlers extends ButtonImperativeHandlers {
 
 }
 
-export const  ButtonSelect = React.forwardRef<ButtonSelectimperativeHandlers, ButtonSelectProps>((_props, ref) => {
+export const ButtonSelect = React.forwardRef<ButtonSelectImperativeHandlers, ButtonSelectProps>((_props, ref) => {
 
     const {
         className,
@@ -50,31 +50,31 @@ export const  ButtonSelect = React.forwardRef<ButtonSelectimperativeHandlers, Bu
             buttonRef.current?.blur();
         },
         getElement: () => {
-            return buttonRef.current?.getElement();
+            return buttonRef.current?.getElement() ?? null;
         },
-        click: (e, ...args) => {
+        click: (e?: React.MouseEvent<HTMLButtonElement>) => {
             !disabled && buttonRef.current?.click(e);
         }
     }), [buttonRef, disabled, value]);
 
 
-    const handleClick = React.useCallback((data) => {
+    const handleClick = React.useCallback((data: ButtonEventData) => {
         onClick?.({...data, selected})
     }, [selected, onClick, value]);
 
-    const handleMouseDown = React.useCallback((data) => {
+    const handleMouseDown = React.useCallback((data: ButtonEventData) => {
         onMouseDown?.({...data, selected})
     }, [selected, onMouseDown]);
 
-    const handleMouseUp = React.useCallback((data) => {
+    const handleMouseUp = React.useCallback((data: ButtonEventData) => {
         onMouseUp?.({...data, selected})
     }, [selected, onMouseUp]);
 
-    const handleMouseEnter = React.useCallback((data) => {
+    const handleMouseEnter = React.useCallback((data: ButtonEventData) => {
         onMouseEnter?.({...data, selected});
     }, [selected, onMouseEnter]);
 
-    const handleMouseLeave = React.useCallback((data) => {
+    const handleMouseLeave = React.useCallback((data: ButtonEventData) => {
         onMouseLeave?.({...data, selected})
     }, [selected, onMouseLeave]);
 

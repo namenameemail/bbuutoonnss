@@ -1,6 +1,17 @@
 {
    "extends": "./tsconfig.json",
    "compilerOptions": {
-      "module": "commonjs"
-   }
+      "module": "commonjs",
+      "types": ["jest", "node"]
+   },
+   "include": [
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx",
+      "src/typings.d.ts",
+      "__mocks__"
+   ],
+   "exclude": [
+      "node_modules",
+      "dist"
+   ]
 }

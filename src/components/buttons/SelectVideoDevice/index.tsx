@@ -1,6 +1,7 @@
 import * as React from "react";
 import {useCallback, useEffect, useState} from "react";
 import {SelectDrop, SelectDropProps} from "../SelectDrop";
+import {SelectButtonsEventData} from "../SelectButtons";
 
 export interface SelectVideoDeviceProps extends Partial<SelectDropProps> {
     value?: string;
@@ -9,16 +10,11 @@ export interface SelectVideoDeviceProps extends Partial<SelectDropProps> {
 }
 
 export const getVideoDevices = async (): Promise<MediaDeviceInfo[]> => {
-    // запрос прав чтобы можно было получить список
-    (await navigator.mediaDevices.getUserMedia({audio: true, video: true}))
-        .getTracks().forEach(track => track.stop());
+    const stream = await navigator.mediaDevices.getUserMedia({video: true});
+    stream.getTracks().forEach(track => track.stop());
 
-    try {
-        const deviceInfos: MediaDeviceInfo[] = await navigator.mediaDevices.enumerateDevices();
-        return deviceInfos.filter((device) => device.kind === "videoinput")
-    } catch (error) {
-        throw error
-    }
+    const deviceInfos = await navigator.mediaDevices.enumerateDevices();
+    return deviceInfos.filter((device) => device.kind === "videoinput");
 };
 
 export const SelectVideoDevice: React.FC<SelectVideoDeviceProps> = (props) => {
@@ -28,14 +24,19 @@ export const SelectVideoDevice: React.FC<SelectVideoDeviceProps> = (props) => {
     const [devices, setDevices] = useState<MediaDeviceInfo[]>();
 
     const getDevices = useCallback(async () => {
-        setDevices(await getVideoDevices());
+        try {
+            setDevices(await getVideoDevices());
+        } catch {
+            setDevices([]);
+        }
     }, []);
 
     useEffect(() => {
         getDevices();
-    }, []);
+    }, [getDevices]);
 
-    const handleSelectDevice = useCallback((data) => {
+    const handleSelectDevice = useCallback((data?: SelectButtonsEventData) => {
+        if (!data) return
         onSelect?.(data.value ? data.item : null);
     }, [onSelect]);
 
@@ -46,8 +47,8 @@ export const SelectVideoDevice: React.FC<SelectVideoDeviceProps> = (props) => {
             nullAble
             nullText={'-'}
             items={devices || []}
-            getValue={getValue || ((device) => <>{device.deviceId}</>)}
-            getText={getText || ((device) => <span>{device.label}</span>)}
+            getValue={getValue || ((device: MediaDeviceInfo) => device.deviceId)}
+            getText={getText || ((device: MediaDeviceInfo) => device.label)}
             onChange={handleSelectDevice}
         />
     );
