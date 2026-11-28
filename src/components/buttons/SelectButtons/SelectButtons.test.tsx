@@ -2,6 +2,7 @@ import * as React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SelectButtons, SelectButtonsImperativeHandlers } from './SelectButtons'
+import { ButtonSelectImperativeHandlers, ButtonSelectProps } from '../ButtonSelect'
 
 const items = [
     { value: 'a', text: 'A' },
@@ -24,6 +25,22 @@ describe('SelectButtons', () => {
 
         expect(ref.current?.focus()).toBe(true)
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'B' }))
+    })
+
+    it('renders a substitute button', () => {
+        const Slot = React.forwardRef<ButtonSelectImperativeHandlers, ButtonSelectProps>(function Slot({children}, ref) {
+            React.useImperativeHandle(ref, () => ({
+                focus() {},
+                blur() {},
+                getElement: () => null,
+                click() {},
+            }), [])
+            return <button type="button" data-slot="yes">{children}</button>
+        })
+
+        render(<SelectButtons items={items} value="a" component={Slot} getComponentProps={() => ({'data-extra': '1'})} />)
+
+        expect(screen.getByRole('button', {name: 'A'}).getAttribute('data-slot')).toBe('yes')
     })
 
     it('focuses the first button when nothing is selected', () => {

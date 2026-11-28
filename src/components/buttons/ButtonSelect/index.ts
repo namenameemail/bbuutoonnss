@@ -1,2 +1,2 @@
 export {ButtonSelect} from './ButtonSelect'
-export type {ButtonSelectEventData, ButtonSelectProps} from './ButtonSelect'
+export type {ButtonSelectEventData, ButtonSelectImperativeHandlers, ButtonSelectProps} from './ButtonSelect'

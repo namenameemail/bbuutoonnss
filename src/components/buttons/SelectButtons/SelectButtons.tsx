@@ -1,7 +1,8 @@
 import * as React from "react";
 import classNames from "classnames";
-import {ButtonSelect, ButtonSelectEventData} from "../ButtonSelect";
+import {ButtonSelect, ButtonSelectEventData, ButtonSelectImperativeHandlers, ButtonSelectProps} from "../ButtonSelect";
 import {ButtonEventData} from "../Button";
+import "./SelectButtons.css";
 
 export interface SelectButtonsEventData extends ButtonEventData {
     item: any
@@ -38,6 +39,10 @@ export interface SelectButtonsProps {
 
     getText?(item?: any): any
 
+    component?: React.ForwardRefExoticComponent<ButtonSelectProps & React.RefAttributes<ButtonSelectImperativeHandlers>>
+
+    getComponentProps?(item: any): Record<string, unknown>
+
 }
 
 export const defaultGetValue = (item?: any) => item?.value;
@@ -70,6 +75,8 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
         nullAble,
         onBlur,
         onFocus,
+        component,
+        getComponentProps,
     } = props;
 
 
@@ -216,24 +223,28 @@ export const SelectButtons = React.forwardRef<SelectButtonsImperativeHandlers, S
             ref={divRef}
         >
             <div className={"select-bbuutoonnss__items"}>
-                {items.map((item, index) => (
-                    <ButtonSelect
-                        ref={elRefs[index]}
-                        className={itemClassName?.(item)}
-                        name={`${name}.${getValue(item)}`}
-                        width={width}
-                        value={item}
-                        key={index}
-                        selected={getValue(item) === value}
-                        onMouseEnter={onItemMouseEnter}
-                        onMouseLeave={onItemMouseLeave}
-                        onBlur={handleBlur}
-                        onFocus={handleFocus}
-                        onClick={handleClick}
-                    >
-                        {getText(item)}
-                    </ButtonSelect>
-                ))}
+                {items.map((item, index) => {
+                    const ButtonComponent = component ?? ButtonSelect
+                    return (
+                        <ButtonComponent
+                            key={index}
+                            ref={elRefs[index]}
+                            {...getComponentProps?.(item)}
+                            className={itemClassName?.(item)}
+                            name={`${name}.${getValue(item)}`}
+                            width={width}
+                            value={item}
+                            selected={getValue(item) === value}
+                            onMouseEnter={onItemMouseEnter}
+                            onMouseLeave={onItemMouseLeave}
+                            onBlur={handleBlur}
+                            onFocus={handleFocus}
+                            onClick={handleClick}
+                        >
+                            {getText(item)}
+                        </ButtonComponent>
+                    )
+                })}
             </div>
         </div>
     );
