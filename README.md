@@ -2,7 +2,7 @@
 
 UI components and utils for [rasterscape](https://github.com/namenameemail/rasterscape).
 
-Справочник: [docs/reference.md](./docs/reference.md)
+Reference: [docs/reference.md](./docs/reference.md)
 
 ## Install
 
