@@ -13,6 +13,8 @@ export type {
     SelectButtonsProps,
     SelectButtonsEventData
 } from './components/buttons/SelectButtons';
+export {CycledToggle} from './components/buttons/CycledToggle';
+export type {CycledToggleEventData, CycledToggleImperativeHandlers, CycledToggleProps} from './components/buttons/CycledToggle';
 export {SelectDrop} from './components/buttons/SelectDrop';
 export type {SelectDropImperativeHandlers, SelectDropProps} from './components/buttons/SelectDrop';
 export {SelectVideoDevice, getVideoDevices} from './components/buttons/SelectVideoDevice';
