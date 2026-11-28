@@ -32,7 +32,3 @@
 .bbuutoonn-select-drop .bbuutoonn-select-drop__items {
     display: none;
 }
-
-.bbuutoonn-select-drop .bbuutoonn {
-    --bb-button-width: auto;
-}
