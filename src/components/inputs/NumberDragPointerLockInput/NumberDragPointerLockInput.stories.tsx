@@ -3,9 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { NumberDragPointerLockInput } from './NumberDragPointerLockInput'
 
 const description = [
-    'Число, которое меняют перетаскиванием и вводом. Тянешь — значение идёт по оси `direction`: `x`, `y`, `nx`, `ny`. `min` и `max` ограничивают его. `pointerLock` прячет курсор на время жеста. Ввод подтверждается так же, как у числа.',
-    'Для координаты и размера, где удобнее тянуть, чем печатать.',
-    'Варианты: направление перетаскивания, с захватом курсора и без, с границами `min` и `max`.',
+    'Числовое поле, значение которого можно менять, протягивая мышью по полю. Ввод с клавиатуры тоже работает.',
+    '`direction` задаёт, какое движение меняет число: `x`, `y`, `nx` или `ny`. `dragPixelsPerStep` — сколько пикселей движения на единицу, `min` и `max` ограничивают значение. С `pointerLock` курсор прячется и не упирается в край экрана. Ввод с клавиатуры подтверждается так же, как в `BlurEnterNumberInput`.',
 ].join('\n\n')
 
 function DragView(args: React.ComponentProps<typeof NumberDragPointerLockInput>) {

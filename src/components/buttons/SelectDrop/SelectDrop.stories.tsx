@@ -9,9 +9,8 @@ const items = [
 ]
 
 const description = [
-    'Выпадающий список. На кнопке видно текущее значение, по клику открывается ряд пунктов. Стрелки меняют значение, не открывая список. Снаружи можно открыть список и поставить фокус.',
-    'Когда вариантов много и ряд кнопок не помещается: значение, устройство, пресет.',
-    'Варианты: выбранный пункт и пустое значение. Пустое подписывается `nullText`, по умолчанию `null`. `nullAble` позволяет снять выбор.',
+    'Выпадающий список. То же, что `SelectButtons`, но пункты скрыты, пока список не открыт.',
+    'API как у `SelectButtons`. Стрелки на закрытом списке переключают значение, не открывая его. `nullText` — подпись пустого значения. Через `ref` список можно открыть или сфокусировать из кода.',
 ].join('\n\n')
 
 const meta = {
@@ -33,17 +32,20 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+function ChosenView(props: React.ComponentProps<typeof SelectDrop>) {
+    const [value, setValue] = React.useState(props.value)
+    return (
+        <SelectDrop
+            {...props}
+            value={value}
+            onChange={(data) => {
+                props.onChange?.(data)
+                setValue(data?.value ?? null)
+            }}
+        />
+    )
+}
+
 export const Chosen: Story = {
-    render: function Chosen(args) {
-        const [value, setValue] = React.useState(args.value)
-        return (
-            <SelectDrop
-                {...args}
-                value={value}
-                onChange={(data) => {
-                    if (typeof data?.value === 'string') setValue(data.value)
-                }}
-            />
-        )
-    },
+    render: (args) => <ChosenView {...args} />,
 }

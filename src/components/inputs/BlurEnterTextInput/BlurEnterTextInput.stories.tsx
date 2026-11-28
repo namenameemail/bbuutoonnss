@@ -3,9 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BlurEnterTextInput } from './BlurEnterTextInput'
 
 const description = [
-    'Текст с тем же подтверждением, что у числа. `datalist` даёт подсказки браузера. В `onChange` приходят значение и `name`.',
-    'Для имени, подписи, цвета словом.',
-    'Варианты: подтверждение по blur, по Enter, сразу при вводе, сброс при уходе фокуса. С подсказками или без.',
+    'Текстовое поле с той же логикой, что у `BlurEnterNumberInput`: значение отдаётся, когда ввод закончен.',
+    'Те же флаги `changeOnBlur`, `changeOnEnter`, `changeOnChange` и `resetOnBlur`. `datalist` добавляет подсказки браузера. `onChange` получает значение и `name` поля.',
 ].join('\n\n')
 
 const meta = {

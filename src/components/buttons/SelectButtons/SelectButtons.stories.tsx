@@ -9,9 +9,8 @@ const items = [
 ]
 
 const description = [
-    'Ряд кнопок выбора. Пункты берутся из `items`. Подпись и значение — из `text` и `value` или из `getText` и `getValue`. Клик вызывает `onChange`. Снаружи можно сфокусировать ряд и перейти к соседнему пункту.',
-    'Для нескольких взаимоисключающих вариантов в одну строку: режим, ось, фильтр.',
-    'Варианты: один выбранный пункт. С `nullAble` повторный клик снимает выбор. `width` задаёт ширину кнопки, `br` — ширину ряда, кнопки переносятся на следующую строку.',
+    'Выбор одного значения из списка, показанного рядом кнопок.',
+    '`items` может быть любым массивом: подпись и значение берутся через `getText` и `getValue`, по умолчанию из полей `text` и `value`. `onChange` получает новое значение и сам пункт. `nullAble` позволяет снять выбор повторным кликом. `width` задаёт ширину кнопки, `br` — сколько кнопок в строке. Через `ref` можно переключиться на следующий или предыдущий пункт.',
 ].join('\n\n')
 
 const meta = {
@@ -33,17 +32,20 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+function ChosenView(props: React.ComponentProps<typeof SelectButtons>) {
+    const [value, setValue] = React.useState(props.value)
+    return (
+        <SelectButtons
+            {...props}
+            value={value}
+            onChange={(data) => {
+                props.onChange?.(data)
+                setValue(data?.value ?? null)
+            }}
+        />
+    )
+}
+
 export const Chosen: Story = {
-    render: function Chosen(args) {
-        const [value, setValue] = React.useState(args.value)
-        return (
-            <SelectButtons
-                {...args}
-                value={value}
-                onChange={(data) => {
-                    if (typeof data?.value === 'string') setValue(data.value)
-                }}
-            />
-        )
-    },
+    render: (args) => <ChosenView {...args} />,
 }

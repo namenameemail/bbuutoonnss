@@ -3,9 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { BlurEnterNumberInput } from './BlurEnterNumberInput'
 
 const description = [
-    'Число. Пока его печатают, наружу оно не уходит. Наружу уходит по уходу фокуса (`changeOnBlur`), по Enter (`changeOnEnter`) или на каждый символ (`changeOnChange`). `resetOnBlur` возвращает поле к внешнему значению, если подтверждения не было.',
-    'Для чисел, которые нельзя применять на каждый символ: размер, координата, шаг.',
-    'Варианты: подтверждение по blur, по Enter, сразу при вводе, сброс при уходе фокуса.',
+    'Числовое поле, которое отдаёт значение не на каждый символ, а когда ввод закончен.',
+    'Когда отдавать значение, настраивается флагами: `changeOnBlur` — при потере фокуса, `changeOnEnter` — по Enter, `changeOnChange` — сразу при вводе. `resetOnBlur` возвращает внешнее значение, если ввод не подтвердили.',
 ].join('\n\n')
 
 const meta = {

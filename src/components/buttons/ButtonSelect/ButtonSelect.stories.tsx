@@ -1,11 +1,20 @@
+import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ButtonSelect } from './ButtonSelect'
 
 const description = [
-    'Кнопка выбора. Это кнопка с состоянием `selected`: выбранная выглядит иначе, и `selected` приходит в событиях.',
-    'Для одного пункта, который включают и выключают: инструмент, слой, режим.',
-    'Варианты: обычная и выбранная. Нажатие, выключение и цвет задаются так же, как у кнопки.',
+    'Кнопка с состоянием «выбрана». Из таких кнопок собран `SelectButtons`, но её можно использовать и отдельно как переключатель.',
+    'API как у `Button`, плюс `selected`: выбранная кнопка выглядит иначе, а флаг `selected` приходит в данных событий.',
 ].join('\n\n')
+
+function ToggleView() {
+    const [selected, setSelected] = React.useState(false)
+    return (
+        <ButtonSelect selected={selected} onClick={() => setSelected((value) => !value)}>
+            Cut
+        </ButtonSelect>
+    )
+}
 
 const meta = {
     component: ButtonSelect,
@@ -23,14 +32,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-    args: {
-        children: 'Cut',
-    },
-}
-
-export const Selected: Story = {
-    args: {
-        children: 'Cut',
-        selected: true,
-    },
+    render: () => <ToggleView />,
 }
