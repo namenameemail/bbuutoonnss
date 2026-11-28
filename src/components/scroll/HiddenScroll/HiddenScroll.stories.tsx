@@ -5,10 +5,23 @@ import './HiddenScroll.stories.css'
 
 const items = ['one', 'two', 'three', 'four', 'five']
 
+const description = [
+    'Контейнер со скрытой полосой прокрутки. `direction` — `horizontal` или `vertical`. У горизонтального вертикальное колесо прокручивает вбок. `ref` указывает на сам скролл.',
+    'Для длинного ряда кнопок, ленты кадров, списка, который не должен показывать полосу.',
+    'Варианты: горизонтальный и вертикальный. Перевод колеса в скролл выключается через `wheelToScroll={false}`.',
+].join('\n\n')
+
 const meta = {
     component: HiddenScroll,
     args: {
         children: 'scroll',
+    },
+    parameters: {
+        docs: {
+            description: {
+                component: description,
+            },
+        },
     },
 } satisfies Meta<typeof HiddenScroll>
 

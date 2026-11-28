@@ -8,11 +8,24 @@ const items = [
     { value: 'c', text: 'C' },
 ]
 
+const description = [
+    'Выпадающий список. На кнопке видно текущее значение, по клику открывается ряд пунктов. Стрелки меняют значение, не открывая список. Снаружи можно открыть список и поставить фокус.',
+    'Когда вариантов много и ряд кнопок не помещается: значение, устройство, пресет.',
+    'Варианты: выбранный пункт и пустое значение. Пустое подписывается `nullText`, по умолчанию `null`. `nullAble` позволяет снять выбор.',
+].join('\n\n')
+
 const meta = {
     component: SelectDrop,
     args: {
         items,
         value: 'b',
+    },
+    parameters: {
+        docs: {
+            description: {
+                component: description,
+            },
+        },
     },
 } satisfies Meta<typeof SelectDrop>
 

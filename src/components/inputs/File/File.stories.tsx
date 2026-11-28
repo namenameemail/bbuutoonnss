@@ -2,11 +2,24 @@ import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { File } from '.'
 
+const description = [
+    'Кнопка выбора файла. Скрытое поле файла, подпись — `children`. `onChange` получает выбранные файлы. `autofocus` и `autoblur` ставят и снимают фокус при наведении.',
+    'Когда нужен диалог файла, а кнопка должна выглядеть как остальные.',
+    'Вариант один: кнопка с подписью. Фокус по наведению включается отдельно.',
+].join('\n\n')
+
 const meta = {
     component: File,
     args: {
         name: 'file',
         children: 'Open',
+    },
+    parameters: {
+        docs: {
+            description: {
+                component: description,
+            },
+        },
     },
 } satisfies Meta<typeof File>
 
